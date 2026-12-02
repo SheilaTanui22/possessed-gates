@@ -1,0 +1,28 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Possessed Gates</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/screens.css" />
+    <link rel="stylesheet" href="/src/lighting.css" />
+    <link rel="stylesheet" href="/src/workshop.css" />
+    <link rel="stylesheet" href="/src/gates.css" />
+    <link rel="stylesheet" href="/src/start.css" />
+  </head>
+  <body>
+    <div class="scene-background" aria-hidden="true"><div class="darkness-overlay"></div></div>
+    <div id="app" class="ui-panel"></div>
+    <dialog id="hb-dialog" class="hb-dialog" aria-labelledby="hb-dialog-title">
+      <div class="hb-dialog__panel">
+        <div class="hb-dialog__header">
+          <h2 id="hb-dialog-title" class="hb-dialog__title"></h2>
+          <button type="button" id="hb-dialog-close" class="hb-dialog__close">Close</button>
+        </div>
+        <div id="hb-dialog-body" class="hb-dialog__body" tabindex="0"></div>
+      </div>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

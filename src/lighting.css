@@ -1,0 +1,33 @@
+/* Scene layers: the darkness overlay covers ONLY the background scene, never the UI panel. */
+.scene-background { position: fixed; inset: 0; z-index: 0; background: hsl(25, 25%, 12%); pointer-events: none; }
+.darkness-overlay { position: absolute; inset: 0; background: #000; opacity: var(--overlay-opacity, 0); pointer-events: none; transition: opacity 1s ease; }
+.ui-panel { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .darkness-overlay { transition: none; } }
+
+.candle-panel {
+  background: hsl(220, 15%, 10%);
+  border: 1px solid hsl(35, 30%, 30%);
+  text-align: center;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+}
+.candle-row { display: flex; gap: 0.5rem; justify-content: center; }
+.candle { width: 40px; height: 80px; }
+.candle--lit rect { fill: hsl(35, 35%, 60%); }
+.candle--lit ellipse { fill: hsl(40, 90%, 60%); }
+.candle line { stroke: hsl(30, 20%, 30%); stroke-width: 2; }
+.candle--out rect { fill: hsl(220, 10%, 35%); }
+.candle--out path { stroke: hsl(220, 15%, 50%); fill: none; }
+.candle-count { margin: 0.5rem 0 0; font-size: 1rem; color: hsl(35, 60%, 80%); }
+.candle-placeholder { margin: 0.25rem 0 0; font-size: 0.8125rem; color: hsl(35, 40%, 62%); }
+
+.mode-rules {
+  background: hsl(220, 15%, 10%);
+  border: 1px solid hsl(35, 30%, 30%);
+  text-align: left;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+.mode-rules h3 { margin: 0 0 0.5rem; color: hsl(35, 60%, 70%); }
+.mode-rules ul { margin: 0; padding-left: 1.25rem; }
+.mode-rules li { font-size: 0.9375rem; line-height: 1.5; color: hsl(35, 50%, 75%); }

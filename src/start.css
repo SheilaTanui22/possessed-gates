@@ -1,0 +1,196 @@
+/* Start screen: spectral palette, scoped to .hb-start so nothing else changes. */
+.hb-start {
+  --hb-page: #090D1A;
+  --hb-panel: #151B30;
+  --hb-raised: #202942;
+  --hb-text: #F4F7FF;
+  --hb-text-2: #B8C2DC;
+  --hb-violet: #A78BFA;
+  --hb-mint: #5EEAD4;
+  --hb-orange: #FF9B54;
+  --hb-border: #8A94B8;
+  --hb-tint: #2C2650;
+  position: relative;
+  z-index: 2;
+  /* body has 0.5rem top/bottom padding (workshop.css); subtracting it avoids a forced page scrollbar. */
+  min-height: calc(100vh - 1rem);
+  min-height: calc(100dvh - 1rem);
+  box-sizing: border-box;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  text-align: left;
+  background: var(--hb-page);
+  color: var(--hb-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 0 0 100vmax var(--hb-page);
+  clip-path: inset(-0.5rem -100vmax);
+}
+
+.hb-start h1 {
+  margin: 0 0 0.25rem;
+  font-size: 2rem;
+  color: var(--hb-text);
+}
+
+.hb-start .splash-subtitle {
+  margin: 0 0 1.5rem;
+  font-size: 1rem;
+  color: var(--hb-text-2);
+}
+
+.hb-start .hb-exp-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.hb-start .hb-exp {
+  background: var(--hb-panel);
+  border: 1px solid var(--hb-border);
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.hb-start .hb-exp--gates {
+  border-top: 0.25rem solid var(--hb-orange);
+}
+
+.hb-start .hb-exp h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  color: var(--hb-text);
+}
+
+.hb-start .hb-exp__line {
+  margin: 0 0 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--hb-text-2);
+}
+
+.hb-start .hb-group-label {
+  margin: 0 0 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--hb-text-2);
+}
+
+.hb-start .mode-select,
+.hb-start .difficulty-select {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-start;
+  margin: 0 0 0.75rem;
+}
+
+.hb-start .mode-btn,
+.hb-start .difficulty-btn,
+.hb-start .panel-btn,
+.hb-start .enter-btn {
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  background: var(--hb-raised);
+  color: var(--hb-text);
+  border: 1px solid var(--hb-border);
+  border-radius: 0.375rem;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.hb-start .mode-btn,
+.hb-start .difficulty-btn {
+  flex: 1 1 9rem;
+  min-width: 0;
+  text-align: left;
+}
+
+.hb-start .mode-btn small,
+.hb-start .difficulty-btn small {
+  font-size: 0.875rem;
+  color: var(--hb-text-2);
+}
+
+.hb-start .mode-btn--active,
+.hb-start .difficulty-btn--active,
+.hb-start .mode-btn[aria-pressed="true"],
+.hb-start .difficulty-btn[aria-pressed="true"] {
+  background: var(--hb-tint);
+  border-color: var(--hb-violet);
+  color: var(--hb-text);
+}
+
+.hb-start .mode-summary {
+  margin: 0 0 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--hb-text-2);
+}
+
+.hb-start .splash-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.hb-start .enter-btn {
+  min-height: 3rem;
+  padding: 0.5rem 1.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--hb-page);
+  border-color: transparent;
+}
+
+.hb-start #enter-workshop {
+  background: var(--hb-mint);
+}
+
+.hb-start #enter-gates {
+  background: var(--hb-violet);
+}
+
+.hb-start h2 {
+  color: var(--hb-text);
+}
+
+/* Hover rules beat the global button:hover:not(:disabled) in style.css. */
+.hb-start .mode-btn:hover:not(:disabled),
+.hb-start .difficulty-btn:hover:not(:disabled),
+.hb-start .panel-btn:hover:not(:disabled) {
+  background: var(--hb-panel);
+  border-color: var(--hb-violet);
+}
+
+.hb-start .mode-btn[aria-pressed="true"]:hover:not(:disabled),
+.hb-start .difficulty-btn[aria-pressed="true"]:hover:not(:disabled) {
+  background: var(--hb-tint);
+}
+
+.hb-start #enter-workshop:hover:not(:disabled) {
+  background: var(--hb-mint);
+  filter: brightness(1.08);
+}
+
+.hb-start #enter-gates:hover:not(:disabled) {
+  background: var(--hb-violet);
+  filter: brightness(1.08);
+}
+
+.hb-start :focus-visible {
+  outline: 0.1875rem solid var(--hb-mint);
+  outline-offset: 0.125rem;
+}
+
+@media (min-width: 48rem) {
+  .hb-start .hb-exp-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}

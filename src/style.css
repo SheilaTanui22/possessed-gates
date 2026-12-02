@@ -1,0 +1,73 @@
+/* src/style.css */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: hsl(25, 25%, 12%);
+  color: hsl(35, 60%, 80%);
+  font-family: 'Courier New', monospace;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+#app { max-width: 1000px; margin: 0 auto; }
+
+h1 { font-size: 2rem; color: hsl(40, 70%, 65%); margin-bottom: 0.5rem; }
+h2 { font-size: 1.4rem; color: hsl(40, 70%, 65%); margin-bottom: 1rem; }
+h3 { font-size: 1rem; color: hsl(35, 60%, 70%); margin-bottom: 0.5rem; }
+
+button {
+  background: hsl(30, 40%, 20%);
+  color: hsl(35, 60%, 80%);
+  border: 1px solid hsl(35, 40%, 40%);
+  padding: 0.5rem 1rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-radius: 3px;
+}
+button:hover:not(:disabled) { background: hsl(30, 40%, 28%); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.splash-screen { max-width: 500px; margin: 4rem auto; text-align: center; }
+.splash-subtitle { color: hsl(35, 40%, 55%); margin-bottom: 2rem; font-size: 0.9rem; }
+.mode-select { display: flex; gap: 1rem; justify-content: center; margin-bottom: 2rem; }
+.mode-btn { padding: 1rem; min-width: 160px; line-height: 1.4; }
+.mode-btn--active { border-color: hsl(40, 70%, 55%); background: hsl(30, 40%, 26%); }
+.enter-btn { font-size: 1.1rem; padding: 0.75rem 2rem; }
+
+.playing-layout { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 700px) { .playing-layout { grid-template-columns: 1fr 320px; } }
+
+#circuit-panel { grid-column: 1 / -1; }
+
+.multimeter { background: hsl(220, 15%, 10%); border: 1px solid hsl(35, 30%, 30%); padding: 1rem; border-radius: 4px; }
+.meter-display { font-size: 1.6rem; font-family: 'Courier New', monospace; padding: 0.5rem; background: hsl(120, 10%, 8%); border: 1px solid hsl(120, 20%, 20%); color: hsl(120, 60%, 60%); min-height: 2.5rem; margin-bottom: 0.5rem; }
+.meter-floating { color: hsl(40, 70%, 60%); font-size: 1rem; }
+.meter-error { color: hsl(0, 70%, 60%); }
+.probe-status { font-size: 0.8rem; color: hsl(35, 40%, 55%); margin-bottom: 0.5rem; display: flex; gap: 1rem; }
+.probe-red { color: hsl(0, 60%, 65%); }
+.measure-btn { width: 100%; margin-top: 0.5rem; }
+.hint-btn { width: 100%; margin-top: 0.5rem; background: hsl(220, 20%, 18%); }
+.no-measures-msg { font-size: 0.8rem; color: hsl(40, 60%, 55%); margin-top: 0.5rem; }
+
+.evidence-log { background: hsl(220, 15%, 8%); border: 1px solid hsl(35, 20%, 25%); padding: 0.5rem; max-height: 200px; overflow-y: auto; border-radius: 4px; }
+.log-list { list-style: none; }
+.log-entry { padding: 0.2rem 0; border-bottom: 1px solid hsl(35, 15%, 18%); }
+.log-empty { color: hsl(35, 30%, 45%); }
+
+.diagnosis-panel { background: hsl(220, 15%, 10%); border: 1px solid hsl(35, 30%, 30%); padding: 1rem; border-radius: 4px; }
+.diagnosis-fieldset { border: none; margin-bottom: 0.75rem; }
+.diagnosis-option { display: block; padding: 0.3rem 0; cursor: pointer; font-size: 0.85rem; }
+.diagnosis-option input { margin-right: 0.5rem; }
+.candle-zero-note { font-size: 0.8rem; color: hsl(40, 60%, 55%); margin-bottom: 0.5rem; }
+.submit-btn { width: 100%; }
+
+.hint-box { background: hsl(220, 20%, 14%); border-left: 3px solid hsl(40, 60%, 50%); padding: 0.75rem; font-size: 0.85rem; color: hsl(35, 50%, 70%); border-radius: 2px; }
+
+.success-screen, .failure-screen { max-width: 500px; margin: 3rem auto; text-align: center; }
+.success-msg, .failure-msg { color: hsl(35, 50%, 70%); margin-bottom: 1.5rem; line-height: 1.6; }
+.failure-actions { display: flex; gap: 1rem; justify-content: center; }
+.lighthouse-beam-placeholder { margin-bottom: 1rem; }
+
+.tp-hit { cursor: pointer; }
+.tp-hit:focus { outline: 2px solid hsl(40, 80%, 60%); outline-offset: 2px; }

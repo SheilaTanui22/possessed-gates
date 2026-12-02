@@ -1,0 +1,76 @@
+/* Compact workshop: fits ~1366x768 and 1920x1080 without page scrolling; scrolls normally when the
+   viewport is smaller or zoomed. Never hide page overflow or fix the page height. */
+body { padding: 0.5rem 1rem; min-height: 100vh; min-height: 100dvh; }
+#app.ui-panel { max-width: 1280px; margin: 0 auto; }
+
+.workshop { display: flex; flex-direction: column; gap: 0.5rem; }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; padding: 0.4rem 0.75rem; background: hsl(220, 15%, 10%); border: 1px solid hsl(35, 30%, 30%); border-radius: 4px; }
+.topbar__id { display: flex; align-items: baseline; gap: 0.75rem; }
+.topbar__title { font-size: 1.25rem; margin: 0; }
+.topbar__meta { font-size: 0.875rem; color: hsl(35, 40%, 68%); }
+.topbar__status { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; flex: 1 1 auto; }
+.topbar__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-left: auto; }
+.panel-btn { font-size: 0.875rem; padding: 0.35rem 0.75rem; min-height: 2.25rem; }
+.status-note, .attempts-status { font-size: 0.875rem; color: hsl(35, 60%, 80%); margin: 0; }
+.symptom { font-size: 0.9375rem; line-height: 1.4; color: hsl(35, 50%, 75%); padding: 0 0.25rem; }
+
+.topbar .candle-panel { display: flex; align-items: center; gap: 0.5rem; background: none; border: none; padding: 0; margin: 0; text-align: left; }
+.topbar .candle-row { gap: 0.2rem; }
+.topbar .candle { width: 20px; height: 40px; }
+.topbar .candle-count, .topbar .candle-placeholder { margin: 0; font-size: 0.875rem; }
+
+.playing-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; align-items: start; }
+@media (min-width: 900px) { .playing-grid { grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 1fr); } }
+.col-left, .col-right { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+#circuit-panel svg { display: block; width: 100%; height: auto; max-height: 30vh; }
+
+.multimeter { display: grid; grid-template-columns: 1fr auto; gap: 0.4rem 0.75rem; align-items: center; padding: 0.6rem 0.75rem; }
+.multimeter .meter-display { grid-column: 1; font-size: 1.5rem; min-height: 2.5rem; margin: 0; }
+.multimeter .probe-status { grid-column: 1; margin: 0; font-size: 0.875rem; }
+.multimeter .measure-btn { grid-column: 2; grid-row: 1 / span 2; width: auto; margin: 0; min-height: 3rem; padding: 0.5rem 1.25rem; font-size: 1rem; }
+.multimeter .no-measures-msg { grid-column: 1 / -1; margin: 0; font-size: 0.875rem; }
+
+.diagnosis-panel { padding: 0.75rem; }
+.diagnosis-panel h3 { margin-bottom: 0.25rem; }
+.diagnosis-fieldset legend { font-size: 0.875rem; }
+.diagnosis-option { padding: 0.25rem 0; font-size: 0.9375rem; line-height: 1.3; }
+.attempts-note, .candle-zero-note { font-size: 0.875rem; margin-bottom: 0.25rem; }
+.submit-btn { width: 100%; min-height: 2.5rem; font-size: 1rem; }
+
+.splash-screen { max-width: 640px; margin: 1rem auto; text-align: center; }
+.splash-subtitle { margin-bottom: 1rem; font-size: 0.9375rem; }
+.mode-select, .difficulty-select { margin-bottom: 0.75rem; }
+.mode-summary { font-size: 0.9375rem; margin: 0.5rem 0 0.75rem; color: hsl(35, 50%, 75%); }
+.splash-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+
+.result-card { max-width: 640px; margin: 1.5rem auto; padding: 1rem 1.25rem; background: hsl(220, 15%, 10%); border: 1px solid hsl(35, 30%, 30%); border-radius: 4px; text-align: left; }
+.result-card h2 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+.result-summary { font-size: 1rem; line-height: 1.5; margin-bottom: 0.5rem; }
+.result-line { font-size: 0.9375rem; line-height: 1.5; color: hsl(35, 50%, 75%); margin-bottom: 0.5rem; }
+.result-note { font-size: 0.875rem; color: hsl(35, 40%, 68%); margin-bottom: 0.5rem; }
+.result-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+.more { margin: 0.5rem 0; }
+.more summary { cursor: pointer; font-size: 0.9375rem; padding: 0.25rem 0; }
+.beam { float: right; margin: 0 0 0.5rem 1rem; }
+.beam svg { width: 96px; height: 96px; }
+
+.hb-dialog { border: 1px solid hsl(35, 30%, 35%); background: hsl(220, 15%, 10%); color: hsl(35, 60%, 80%); padding: 0; border-radius: 6px; width: min(40rem, 92vw); max-height: 88vh; }
+.hb-dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+.hb-dialog__panel { display: flex; flex-direction: column; max-height: 88vh; }
+.hb-dialog__header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.75rem 1rem; border-bottom: 1px solid hsl(35, 30%, 30%); }
+.hb-dialog__title { font-size: 1.125rem; margin: 0; }
+.hb-dialog__close { font-size: 0.9375rem; min-height: 2.25rem; }
+.hb-dialog__body { overflow: auto; padding: 1rem; max-height: calc(88vh - 4rem); }
+.hb-dialog .evidence-log { max-height: none; overflow: visible; }
+.dialog-list { padding-left: 1.25rem; line-height: 1.5; }
+.dialog-list li { margin-bottom: 0.4rem; font-size: 0.9375rem; }
+.dialog-note { font-size: 0.9375rem; margin-bottom: 0.5rem; color: hsl(35, 50%, 75%); }
+
+button:focus-visible, summary:focus-visible, input:focus-visible, .hb-dialog__body:focus-visible { outline: 2px solid hsl(40, 80%, 60%); outline-offset: 2px; }
+
+/* Typography floor: nothing below 0.875rem (14px). */
+.hint-box { font-size: 0.9375rem; line-height: 1.5; }
+.repair-table, .repair-table caption, .repair-table th, .repair-table td { font-size: 0.875rem; }
+.candle-placeholder { font-size: 0.875rem; }
+.mode-btn small, .difficulty-btn small { font-size: 0.875rem; }
+.log-entry, .log-empty { font-size: 0.9375rem; }

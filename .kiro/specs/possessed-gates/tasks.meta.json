@@ -1,0 +1,804 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "8.1 In `src/gates/audio.ts`, add `SoundStatus` (`off | starting | playing | paused-hidden | failed`), a `status` getter, `soundStatusText(status, pref)` and `testSound()`. `enable()` resolves true only when the context is `running`. The `visibilitychange` handler sets `paused-hidden` on hide and returns to `playing` on show only if the context is running. It never edits the saved preference.": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795752712916
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795752793789
+      }
+    ],
+    "8.2 Wire the status into `view.ts`, `controller.ts` and `content.ts`: the Sound dialog shows the status line, \"Test sound\" and \"Retry sound\" (only when `failed`, run inside the click gesture). The title toggle reads the same status. Keep \"Sound could not start in this browser.\" when no context can be created.": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795752794646
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795752936153
+      }
+    ],
+    "8.3 Write `src/gates/__tests__/soundStatus.test.ts` and extend `audio.test.ts` with a fake AudioContext. Cover the muted default, hidden tab without failure or preference change, suspended context and failure showing Retry sound with no \"Sound is on\" claim, Test sound reporting `running`, reduced scares softening cues, and cue peaks at or below the master level.": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795752937303
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753017509
+      }
+    ],
+    "9.1 Create `src/gates/effects.ts` with the pure `candleEffect(prev, next)` returning `{ spent, stage }`.": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753017621
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753184624
+      }
+    ],
+    "8. Sound status and verification": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753017681
+      }
+    ],
+    "9.2 In `controller.apply` only (after the reducer, comparing `prev.candles` with `next.candles`), trigger the effect once per consumed candle: a one-shot `.pg-smoke` element keyed by an incrementing `data-smoke` token, plus the existing `GhostAudio.candleSpent`. Update `view.ts` and `gates.css`: apply the four stage variables only to room art layers, keep controls, evidence and lantern result at full contrast, show the result of the third test in the same interaction, make the effect static with no stage transition under reduced motion, and soften it under reduced scares. Derive audio intensity and the stage from the same candle count.": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753185788
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753266288
+      }
+    ],
+    "9.3 Write `src/gates/__tests__/effects.test.ts` for `candleEffect` over every count pair and reducer sequences.": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753266732
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753303818
+      }
+    ],
+    "9.4 Add controller and view tests: the effect fires once per consumed candle (new row and confirmed repeat) and not on toggle, selection, repeat warning, dialog change or re-render. Also test the same-interaction third result, reduced motion, reduced scares, and darkness not applying to controls.": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753304781
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753395891
+      }
+    ],
+    "9. Candle-driven darkness and extinguish effect": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753396111
+      }
+    ],
+    "10.1 Add `rowSources(inputCount, evidence, clues)` to `src/gates/effects.ts` (Tested wins over Clue, otherwise Unseen).": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753396823
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753468033
+      }
+    ],
+    "10.2 Add `buildUnveilingBody(s, animating)` to `view.ts`, controller state (`unveilAnimating`) and `gates.css`. Show the gate name and symbol, a compact fixed-layout table (Inputs, Output, Source) with visible Tested, Clue or Unseen text and no horizontal overflow at 64rem and 20rem, \"Solved with guidance\", and a separate \"Truth-table demonstration\" indicator. Run the roughly 2 s row animation with \"Skip animation\" (cleared on skip, animation end, new round). Under reduced motion show the final state at once with no Skip control. Render Next level from the first frame. Play `GhostAudio.success` once and not again on skip. Use a gradual fade under reduced scares. Leave `displayed`, `evidence` and `clues` unchanged.": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753470155
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753642140
+      }
+    ],
+    "10.3 Write the property test in `effects.test.ts`.": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753642350
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753682006
+      }
+    ],
+    "10.4 Add view and controller tests: 4 and 8 rows with labels, Skip shown only while animating and not under reduced motion, separate demonstration indicator, \"Solved with guidance\", Next level present immediately, one chime including after skip, and recorded outputs, evidence and clues identical before and after winning.": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753682985
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753770304
+      }
+    ],
+    "10. The Unveiling": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753770443
+      }
+    ],
+    "11.1 Add `locateContradiction(guess, measured, clues)` to `effects.ts` and reword `explainWrong` in `evidence.ts` as a prediction against a recorded result (for example \"OR predicts ON for this input, but your test recorded OFF.\"), also for clues. Mention only recorded rows. Leave the ambiguous-submit sentence unchanged.": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753770790
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753866354
+      }
+    ],
+    "11.2 In `view.ts` and `gates.css`, mark the contradicting row (derived from `lastFeedback` and `rejected`, nothing new in `GateState`) in the Evidence list with the text \"Contradicts this rule\" and `pg-row-contradicts` highlight.": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753867239
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753939559
+      }
+    ],
+    "11.3 Write the property test in `effects.test.ts`.": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795753939734
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754012770
+      },
+      {
+        "executionId": "a0c6c3d7-c95e-4cc0-bc12-7569859025cc",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795755106995
+      },
+      {
+        "executionId": "a0c6c3d7-c95e-4cc0-bc12-7569859025cc",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795755152981
+      }
+    ],
+    "11.4 Add example tests: wording for a measured row and for a clue, no output revealed for an unrecorded vector, state unchanged apart from the guess, row label and highlight present, ambiguous feedback unchanged.": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754013655
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754090231
+      }
+    ],
+    "12.1 Create `src/gates/practice.ts`: `PracticeState`, `practiceReduce` (`SET_GATE`, `TOGGLE`, `PREDICT`, `CHECK`, `SET_EXPLORE`), `practiceResult`, `shownOutput`, `explainOutput`. Use `evaluate`, and import no Progress write functions.": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754090331
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754165982
+      }
+    ],
+    "11. Wrong-guess contradiction locating": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754090550
+      }
+    ],
+    "12.2 Update `view.ts`, `content.ts` and `gates.css`: the title buttons \"Practice: Learn the gates\" and \"Challenge: Continue campaign\" or \"Challenge: Start challenge\" (keeping `data-act=\"enter\"`), and the Practice view (gate selector of seven gates, gate name, symbol and explanation, switches, lantern, prediction buttons, \"Check prediction\" disabled until a Prediction, one-gate truth table with the matching row highlighted, \"Explore freely\" toggle, optional three-input XOR/XNOR parity example, \"Enter the challenge\", no candles or scare art).": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754167791
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754289300
+      },
+      {
+        "executionId": "dc5b3bca-f936-414c-a558-0296f08ec4cd",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795755418277
+      },
+      {
+        "executionId": "dc5b3bca-f936-414c-a558-0296f08ec4cd",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795755468904
+      }
+    ],
+    "12.3 Wire the practice events in `controller.ts` (`open-practice`, `practice-gate`, `practice-toggle`, `practice-predict`, `practice-check`, `practice-explore`, `practice-example`, `practice-back`). \"Enter the challenge\" emits the existing `enter` event and uses the same path as Continue campaign. No practice handler calls `save()` or `recordWin`.": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754289988
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754350012
+      }
+    ],
+    "12.4 Write `src/gates/__tests__/practice.test.ts` for output equality with `evaluate`.": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754350236
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754390693
+      }
+    ],
+    "12.5 Add the feedback clearing property test in `practice.test.ts`.": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754390890
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754439808
+      },
+      {
+        "executionId": "dc5b3bca-f936-414c-a558-0296f08ec4cd",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795755469205
+      },
+      {
+        "executionId": "dc5b3bca-f936-414c-a558-0296f08ec4cd",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795755517972
+      }
+    ],
+    "12.6 Add example tests in `practice.test.ts`: seven gates with NOT on one switch, 111 gives XOR 1 and XNOR 0, text never says \"exactly one\", unlimited retries, no import of Progress write functions.": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754440662
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754504024
+      }
+    ],
+    "12.7 Add view and controller tests: title Practice and Challenge labels, challenge starts the last unlocked level without opening Practice, \"Enter the challenge\" and title Continue emit the same `enter` event and start the same level, Practice leaves stored Progress unchanged, and sound and reduced-scares preferences are untouched.": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754504476
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754601610
+      }
+    ],
+    "12. Practice room": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754601777
+      }
+    ],
+    "13.1 Confirm by reading the files that the existing `levels`, `evidence`, `game`, `progress`, `properties` and workshop tests were not changed or weakened, that `reduce` in `game.ts` is unchanged, and that no dependency, level or asset was added. Do not run commands.": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754602095
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754662862
+      }
+    ],
+    "13.2 Update `.kiro/specs/possessed-gates/final-report.md`: correct stale statements (for example that no application code changed), describe the Additions, and list unverified items honestly (tests, type-check, build, browser, sound, animations, layout fit). Claim no check passed unless it was run.": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754663880
+      },
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754704586
+      }
+    ],
+    "13. Regression checkpoint and final report": [
+      {
+        "executionId": "4323d74a-1990-4f60-8196-acc252990db7",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795754704723
+      }
+    ],
+    "14.2 Layered soundscape in the existing `GhostAudio` engine: shifting dissonant drone, slowly rising/falling filtered wind, sparse distant creaks/knocks, filtered-noise breath, clear candle snuff with a brief ambience dip then slightly stronger return; candle-stage intensity (3 wind+creaks, 2 +faint breath, 1 closer breath + pulsing drone, 0 hush then restrained swell); a mild steady Practice level; reduced scares removes breath and close approaches; no louder peaks; scheduled sounds cancelled on screen change/disable/dispose with no duplicate timers.": [
+      {
+        "executionId": "390ceec5-fb6e-42f3-9619-b8cd5e022048",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795756223068
+      },
+      {
+        "executionId": "390ceec5-fb6e-42f3-9619-b8cd5e022048",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795756534025
+      }
+    ],
+    "14.1 Practice haunted scene: reuse the room art, a compact pumpkins → gate symbol → hanging lantern visual (1 pumpkin for NOT, 2 otherwise, 3 only for the parity example; lantern UNTESTED until Check in prediction mode, live in explore mode; ON/OFF text kept), faint ghost, slow mist, edge skeletons; Sound and Reduced scares controls in Practice; no scares, candle use or punishment.": [
+      {
+        "executionId": "390ceec5-fb6e-42f3-9619-b8cd5e022048",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795756535270
+      },
+      {
+        "executionId": "390ceec5-fb6e-42f3-9619-b8cd5e022048",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795756687858
+      }
+    ],
+    "14.3 Challenge per-candle visual events via the existing atmosphere stage values and CSS only: 3→2 ghost noticeably visible, 2→1 ghost closer and skeletons emerge, 1→0 nearly black with pale figures; UI and lantern result unaffected; no replay on re-render; reduced motion disables drift/approach.": [
+      {
+        "executionId": "390ceec5-fb6e-42f3-9619-b8cd5e022048",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795756687959
+      },
+      {
+        "executionId": "390ceec5-fb6e-42f3-9619-b8cd5e022048",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795756786846
+      }
+    ],
+    "14.4 Focused tests and report: practice lantern visibility (hidden until Check, live in explore) and pumpkin counts/states; scheduler cleanup (no duplicate timers, cancelled on disable/dispose/screen change); stage intensity mapping; keep existing tests; update `final-report.md` briefly with what needs a real listening/browser check.": [
+      {
+        "executionId": "390ceec5-fb6e-42f3-9619-b8cd5e022048",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795756787210
+      },
+      {
+        "executionId": "390ceec5-fb6e-42f3-9619-b8cd5e022048",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795756924364
+      }
+    ],
+    "14. Atmosphere pass": [
+      {
+        "executionId": "390ceec5-fb6e-42f3-9619-b8cd5e022048",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795756924454
+      }
+    ],
+    "15.1 Practice desktop layout: compact header (Practice room | Sound toggle | More… with Sound settings, Reduced scares, Back to title; Enter the challenge stays visible). Two columns of about 60/40: scene with pumpkins, gate symbol and lantern | gate selector, short explanation, input controls, prediction, Check and feedback. Move the full truth table to an accessible dialog, add a compact Explore mode control, size the scene from the viewport height with `min-height: 0`, fit 1366×768 and 1920×1080 without page scroll or `overflow: hidden`, and use a stacked scrolling layout on narrow screens and zoom.": [
+      {
+        "executionId": "998c7b56-da48-4986-a5f5-33af57a968ae",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795757649645
+      },
+      {
+        "executionId": "998c7b56-da48-4986-a5f5-33af57a968ae",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795757905352
+      }
+    ],
+    "15.2 Practice sounds in the existing `GhostAudio`: quiet library ambience (low wind, sparse distant creaks, restrained breath), a soft click on pumpkin toggle, a short lantern cue on Check, and a gentle cue for a wrong prediction. Nothing reveals the output before Check, rapid presses do not overlap, and sound respects mute, volume, reduced scares and tab suspension.": [
+      {
+        "executionId": "998c7b56-da48-4986-a5f5-33af57a968ae",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795757906986
+      },
+      {
+        "executionId": "998c7b56-da48-4986-a5f5-33af57a968ae",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795758153929
+      }
+    ],
+    "15.3 Presentation-only scene locations config: title campfire, practice library, levels 1–2 stone room, 3–4 chapel, 5–6 crypt, 7 clock tower. Load only the current location's image (via a CSS class per location). Missing art falls back to a plain palette gradient, never a recoloured or mirrored copy of the stone room, and live elements are never baked into the art.": [
+      {
+        "executionId": "998c7b56-da48-4986-a5f5-33af57a968ae",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795758153997
+      },
+      {
+        "executionId": "998c7b56-da48-4986-a5f5-33af57a968ae",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795759167469
+      }
+    ],
+    "15.4 Focused tests and report: practice layout markers (header, More menu items, two-column regions, truth-table dialog trigger), practice sound cue rules (click on toggle, cue on Check only, no output-dependent sound before Check, de-duplication), and location mapping for every level and screen. Update `final-report.md` with missing artwork filenames and unverified checks.": [
+      {
+        "executionId": "998c7b56-da48-4986-a5f5-33af57a968ae",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795759168154
+      },
+      {
+        "executionId": "998c7b56-da48-4986-a5f5-33af57a968ae",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795759541756
+      }
+    ],
+    "15. Practice polish and locations": [
+      {
+        "executionId": "998c7b56-da48-4986-a5f5-33af57a968ae",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795759541816
+      }
+    ],
+    "16.1 Darkness and ghost: candle stages as the single source (3 visible room, small faint ghost; 2 dimmer, larger clearer ghost; 1 very dark, larger bright ghost; 0 black background with only ghost and skeletons). Layers: background, darkness overlay, ghost and skeletons. Hide the illustrated mechanism at 0 candles without touching the recorded result. Ghost scale about 1.0, 1.15, 1.35, 1.6 with a cold-white glow, kept inside the scene. Growth and darkening animate once per consumed candle (not on re-render). Reduced motion: immediate. Reduced scares: clear darkness, smaller static ghost.": [
+      {
+        "executionId": "4a788b16-eb9d-453c-81af-0e84d7f72c0a",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795847517058
+      },
+      {
+        "executionId": "4a788b16-eb9d-453c-81af-0e84d7f72c0a",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795847722357
+      }
+    ],
+    "16.2 Loss thunder: one controlled thunder cue and fading low rumble on the active-to-lost transition only (not at zero candles), once per loss, respecting mute and volume, stopped on screen change, omitted under reduced scares, no flashes.": [
+      {
+        "executionId": "4a788b16-eb9d-453c-81af-0e84d7f72c0a",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795847723036
+      },
+      {
+        "executionId": "4a788b16-eb9d-453c-81af-0e84d7f72c0a",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795847834283
+      }
+    ],
+    "16.3 Focused tests and report: zero-candle visibility state, once-per-loss trigger, updated stage values; update `final-report.md` with browser and listening checks.": [
+      {
+        "executionId": "4a788b16-eb9d-453c-81af-0e84d7f72c0a",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795847834511
+      },
+      {
+        "executionId": "4a788b16-eb9d-453c-81af-0e84d7f72c0a",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795847900188
+      }
+    ],
+    "16. Darkness, ghost growth and loss thunder": [
+      {
+        "executionId": "4a788b16-eb9d-453c-81af-0e84d7f72c0a",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795847900328
+      }
+    ],
+    "17.1 Zero-candle text in the Challenge scene: heading \"THE LAST FLAME IS GONE.\", lines \"You can no longer see the room. But something in the room can see you.\" and smaller \"Use your evidence. Unmask the hidden rule.\"; Reduced scares shows \"The candles are out. Your evidence remains.\" instead. Placed in the black space left of the ghost and above the skeletons, never overlapping ghost, skeletons or controls; pale ivory serif heading, muted lavender text, subtle glow; fades in once on the render that spends the third candle, shown immediately under reduced motion; independent of the hidden gate; no change to game rules. Add focused tests.": [
+      {
+        "executionId": "3eb174dd-9f1a-43c1-9d59-5bf3f55250a4",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795984824890
+      },
+      {
+        "executionId": "3eb174dd-9f1a-43c1-9d59-5bf3f55250a4",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795984964136
+      },
+      {
+        "executionId": "d0d44bb2-a04d-44a2-a5dd-f0906011a68d",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795997039288
+      },
+      {
+        "executionId": "d0d44bb2-a04d-44a2-a5dd-f0906011a68d",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795997097281
+      }
+    ],
+    "17. Zero-candle atmospheric text": [
+      {
+        "executionId": "3eb174dd-9f1a-43c1-9d59-5bf3f55250a4",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795984964225
+      },
+      {
+        "executionId": "da19c766-d666-43d2-bd6f-6b50949e8ca1",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795998415264
+      }
+    ],
+    "17.2 Replace the zero-candle text with a once-per-round cinematic sequence: \"THE LAST FLAME…\" / \"IS GONE.\" (0–1.2 s), \"You cannot see them.\" (1.2–2.6 s), \"THEY CAN SEE YOU.\" with the ghost's final bright state (2.6–4.2 s), then the final message plus \"Use your evidence. Unmask the hidden rule.\"; a per-round event identity so re-renders, menus and clues never restart it; cancel on win, loss or leaving; a restrained breath swell if sound is on; reduced motion shows the final state; reduced scares shows \"The candles are out. Your evidence remains.\" with no sequence or breath. New responsive composition: wide text area left, ghost right, skeletons along the lower edges, no clipping or overlap at 1366×768 and 1920×1080. Focused tests.": [
+      {
+        "executionId": "da19c766-d666-43d2-bd6f-6b50949e8ca1",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795997915800
+      },
+      {
+        "executionId": "da19c766-d666-43d2-bd6f-6b50949e8ca1",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1795998414993
+      },
+      {
+        "executionId": "35b0ef4c-6b67-4ef8-8f6a-a8c2c0c2b4b0",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796096966620
+      },
+      {
+        "executionId": "35b0ef4c-6b67-4ef8-8f6a-a8c2c0c2b4b0",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796097006007
+      }
+    ],
+    "18.1 Endings: the win (\"THE CURSE IS BROKEN.\" / \"You named the rule. The room releases you.\", or \"THE FINAL CURSE IS BROKEN.\" on level 7) restores moonlight with teal and amber accents, dissolves the ghost into mist and fades the skeletons. It plays one bell that resolves into a warm chime, sits alongside the existing Unveiling, and keeps Next level available immediately. The loss (\"THE ROOM KEEPS ITS SECRET.\" / \"The haunting remains. Return with new knowledge.\") shows a dark room, a bright enlarged ghost and visible skeletons, plays the existing thunder once, and keeps the explanation, Retry and Back to title available immediately. Each ending starts once per round from the outcome transition, using the round identity. Re-renders do not replay it, and navigation or retry cancels it. Reduced motion shows the final state. Reduced scares removes the approach and thunder but keeps distinct colours. Ambiguous guesses, the first wrong guess and zero candles trigger no ending.": [
+      {
+        "executionId": "9ba102f0-09e3-4378-9d61-df2d36051235",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796096034911
+      },
+      {
+        "executionId": "9ba102f0-09e3-4378-9d61-df2d36051235",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796096423525
+      }
+    ],
+    "18.2 Focused tests: outcome triggers (win, final loss, none for ambiguous, first wrong or zero candles), no duplicate effects across re-renders, cleanup on navigation, state unchanged by the ending, and a final-report note.": [
+      {
+        "executionId": "9ba102f0-09e3-4378-9d61-df2d36051235",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796096424051
+      },
+      {
+        "executionId": "9ba102f0-09e3-4378-9d61-df2d36051235",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796096783087
+      }
+    ],
+    "18. Win and loss endings": [
+      {
+        "executionId": "9ba102f0-09e3-4378-9d61-df2d36051235",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796096783188
+      }
+    ],
+    "20.1 Guide button and dialog (Challenge and Practice)": [
+      {
+        "executionId": "dcf6a034-8150-4d48-a216-b76e5b33f0c5",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796097377685
+      },
+      {
+        "executionId": "dcf6a034-8150-4d48-a216-b76e5b33f0c5",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796097494633
+      }
+    ],
+    "20.2 More menu level navigation with leave confirmation and cleanup": [
+      {
+        "executionId": "dcf6a034-8150-4d48-a216-b76e5b33f0c5",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796097494733
+      },
+      {
+        "executionId": "dcf6a034-8150-4d48-a216-b76e5b33f0c5",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796097611263
+      }
+    ],
+    "20.3 Result screen actions": [
+      {
+        "executionId": "dcf6a034-8150-4d48-a216-b76e5b33f0c5",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796097611193
+      },
+      {
+        "executionId": "dcf6a034-8150-4d48-a216-b76e5b33f0c5",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796097707943
+      }
+    ],
+    "20.4 Focused tests and final-report note": [
+      {
+        "executionId": "dcf6a034-8150-4d48-a216-b76e5b33f0c5",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796097708034
+      },
+      {
+        "executionId": "dcf6a034-8150-4d48-a216-b76e5b33f0c5",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796098123410
+      }
+    ],
+    "20. Clear navigation": [
+      {
+        "executionId": "dcf6a034-8150-4d48-a216-b76e5b33f0c5",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796098123556
+      }
+    ],
+    "21.1 Thunder engine in `src/gates/audio.ts`": [
+      {
+        "executionId": "db9fd6c8-c87b-4ed3-b184-cb74ef93c56a",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796098534794
+      },
+      {
+        "executionId": "db9fd6c8-c87b-4ed3-b184-cb74ef93c56a",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796098712156
+      }
+    ],
+    "21.2 Triggers and preview in `controller.ts`, `view.ts` and `content.ts`": [
+      {
+        "executionId": "db9fd6c8-c87b-4ed3-b184-cb74ef93c56a",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796098712328
+      },
+      {
+        "executionId": "db9fd6c8-c87b-4ed3-b184-cb74ef93c56a",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796098836188
+      }
+    ],
+    "21.3 Focused tests and final-report note": [
+      {
+        "executionId": "db9fd6c8-c87b-4ed3-b184-cb74ef93c56a",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796098836104
+      },
+      {
+        "executionId": "db9fd6c8-c87b-4ed3-b184-cb74ef93c56a",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796098985420
+      }
+    ],
+    "21. Audible thunder and rumble": [
+      {
+        "executionId": "db9fd6c8-c87b-4ed3-b184-cb74ef93c56a",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796098985512
+      }
+    ],
+    "22.1 Dialog and menu layout (`src/gates.css`)": [
+      {
+        "executionId": "74516e09-157e-44a1-a529-53125300eb0c",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796100271302
+      },
+      {
+        "executionId": "74516e09-157e-44a1-a529-53125300eb0c",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796100326583
+      }
+    ],
+    "22.2 Level 7 diagnosis feedback (`src/gates/view.ts`, `src/gates.css`)": [
+      {
+        "executionId": "74516e09-157e-44a1-a529-53125300eb0c",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796100327254
+      },
+      {
+        "executionId": "74516e09-157e-44a1-a529-53125300eb0c",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796100422690
+      }
+    ],
+    "22.3 Practice fixes (`src/gates/view.ts`, `src/gates.css`, `src/style.css`)": [
+      {
+        "executionId": "74516e09-157e-44a1-a529-53125300eb0c",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796100422752
+      },
+      {
+        "executionId": "74516e09-157e-44a1-a529-53125300eb0c",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796100558491
+      }
+    ],
+    "22.4 Ghost and lantern separation in Levels 3–4 (chapel) and 7 (clock tower) (`src/gates/locations.ts`, `src/gates/scene.ts`, `src/gates.css`)": [
+      {
+        "executionId": "74516e09-157e-44a1-a529-53125300eb0c",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796100558607
+      },
+      {
+        "executionId": "74516e09-157e-44a1-a529-53125300eb0c",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796100681873
+      }
+    ],
+    "22.5 Copy (`src/gates/content.ts`, `src/gates/view.ts`, `index.html`)": [
+      {
+        "executionId": "74516e09-157e-44a1-a529-53125300eb0c",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796100681994
+      },
+      {
+        "executionId": "74516e09-157e-44a1-a529-53125300eb0c",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796101306944
+      }
+    ],
+    "22.6 Release files (`README.md`, `.gitignore`, `package.json`)": [
+      {
+        "executionId": "74516e09-157e-44a1-a529-53125300eb0c",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796101307057
+      },
+      {
+        "executionId": "74516e09-157e-44a1-a529-53125300eb0c",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796101418988
+      }
+    ],
+    "22.7 Focused tests, final-report note and licence report": [
+      {
+        "executionId": "74516e09-157e-44a1-a529-53125300eb0c",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796101419180
+      },
+      {
+        "executionId": "74516e09-157e-44a1-a529-53125300eb0c",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796101523686
+      },
+      {
+        "executionId": "1fea3d1b-097f-4f60-8f78-a4bfe598b957",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796244772396
+      },
+      {
+        "executionId": "1fea3d1b-097f-4f60-8f78-a4bfe598b957",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796244804858
+      }
+    ],
+    "22. Release fixes from review": [
+      {
+        "executionId": "74516e09-157e-44a1-a529-53125300eb0c",
+        "chatSessionId": "sess_867f1fc9-cb9e-43b0-9881-49f06a214084",
+        "timestamp": 1796101523841
+      }
+    ]
+  }
+}

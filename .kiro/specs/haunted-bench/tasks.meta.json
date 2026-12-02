@@ -1,0 +1,308 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Scaffold the repository and install dependencies": [
+      {
+        "executionId": "281aa569-5682-4040-8d56-e611df3e6968",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794715229194
+      }
+    ],
+    "1.2 Implement `simulation/types.ts`": [
+      {
+        "executionId": "6b04a54a-37df-4eb3-bdfe-d938a2f6dd97",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794716543341
+      }
+    ],
+    "1.3 Implement `simulation/engine.ts`": [
+      {
+        "executionId": "6b04a54a-37df-4eb3-bdfe-d938a2f6dd97",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794716545598
+      }
+    ],
+    "1.4 Write exhaustive unit tests for the simulation engine": [
+      {
+        "executionId": "6b04a54a-37df-4eb3-bdfe-d938a2f6dd97",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794716547795
+      }
+    ],
+    "1.5 Write property test P1 — probe state invariant": [
+      {
+        "executionId": "6b04a54a-37df-4eb3-bdfe-d938a2f6dd97",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794716553142
+      }
+    ],
+    "1.6 Write property test P2 — candle count decrements exactly on successful measurements": [
+      {
+        "executionId": "6b04a54a-37df-4eb3-bdfe-d938a2f6dd97",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794716553793
+      }
+    ],
+    "1.7 Write property test P3 — voltage display formatting": [
+      {
+        "executionId": "6b04a54a-37df-4eb3-bdfe-d938a2f6dd97",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794716554253
+      }
+    ],
+    "1.8 Write property test P4 — settings round-trip through localStorage": [
+      {
+        "executionId": "6b04a54a-37df-4eb3-bdfe-d938a2f6dd97",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794716554686
+      }
+    ],
+    "1.9 Phase 1 checkpoint — all simulation tests pass": [
+      {
+        "executionId": "6b04a54a-37df-4eb3-bdfe-d938a2f6dd97",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794716556922
+      }
+    ],
+    "1. Phase 1 — Project setup and verified simulation": [
+      {
+        "executionId": "6b04a54a-37df-4eb3-bdfe-d938a2f6dd97",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794716556973
+      }
+    ],
+    "2.1 Implement `state/gameState.ts` and `state/roundInit.ts`": [
+      {
+        "executionId": "6b04a54a-37df-4eb3-bdfe-d938a2f6dd97",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794716559501
+      },
+      {
+        "executionId": "f4d11791-a8ed-43ed-8da9-21487d210987",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794878997381
+      }
+    ],
+    "2.2 Implement `state/transitions.ts`": [
+      {
+        "executionId": "f4d11791-a8ed-43ed-8da9-21487d210987",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794879001158
+      }
+    ],
+    "2.3 Implement `render/app.ts` — root render loop and event dispatch": [
+      {
+        "executionId": "f4d11791-a8ed-43ed-8da9-21487d210987",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794879004654
+      }
+    ],
+    "2.4 Implement `render/screens/splash.ts`": [
+      {
+        "executionId": "f4d11791-a8ed-43ed-8da9-21487d210987",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794879007796
+      }
+    ],
+    "2.5 Implement `render/circuitSvg.ts` — circuit diagram and test point hit targets": [
+      {
+        "executionId": "f4d11791-a8ed-43ed-8da9-21487d210987",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794879010705
+      }
+    ],
+    "2.6 Implement `render/multimeter.ts` — voltage/floating/error display": [
+      {
+        "executionId": "f4d11791-a8ed-43ed-8da9-21487d210987",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794879013628
+      }
+    ],
+    "2.7 Implement `render/evidenceLog.ts` — scrollable measurement log": [
+      {
+        "executionId": "f4d11791-a8ed-43ed-8da9-21487d210987",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794879016740
+      }
+    ],
+    "2.8 Implement `render/diagnosisPanel.ts` — fault selector and submit": [
+      {
+        "executionId": "f4d11791-a8ed-43ed-8da9-21487d210987",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794879020068
+      }
+    ],
+    "2.9 Implement `render/screens/success.ts` and `render/screens/failure.ts`": [
+      {
+        "executionId": "f4d11791-a8ed-43ed-8da9-21487d210987",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794879023321
+      }
+    ],
+    "2.11 Write unit tests for state machine transitions": [
+      {
+        "executionId": "f4d11791-a8ed-43ed-8da9-21487d210987",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794879026709
+      }
+    ],
+    "2.12 Write unit tests for rendering modules": [
+      {
+        "executionId": "f4d11791-a8ed-43ed-8da9-21487d210987",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794879029723
+      }
+    ],
+    "2.14 Extend the simulation: series-chain solver with Hard faults": [
+      {
+        "executionId": "ee59ad6b-9836-4112-bc99-8488dbceaeae",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794881390293
+      },
+      {
+        "executionId": "247d5aa5-fe07-4cc3-9119-10f604dd1b42",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794884505857
+      }
+    ],
+    "2.15 Scenario library": [
+      {
+        "executionId": "ee59ad6b-9836-4112-bc99-8488dbceaeae",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794881563193
+      },
+      {
+        "executionId": "247d5aa5-fe07-4cc3-9119-10f604dd1b42",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794884508954
+      }
+    ],
+    "2.16 State model and round init": [
+      {
+        "executionId": "ee59ad6b-9836-4112-bc99-8488dbceaeae",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794881634193
+      },
+      {
+        "executionId": "247d5aa5-fe07-4cc3-9119-10f604dd1b42",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794884512307
+      }
+    ],
+    "2.17 Feedback and repair": [
+      {
+        "executionId": "ee59ad6b-9836-4112-bc99-8488dbceaeae",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794881729394
+      },
+      {
+        "executionId": "247d5aa5-fe07-4cc3-9119-10f604dd1b42",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794884515780
+      }
+    ],
+    "2.18 Transitions": [
+      {
+        "executionId": "ee59ad6b-9836-4112-bc99-8488dbceaeae",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794881898732
+      },
+      {
+        "executionId": "3d42953e-8844-4ae0-8156-6da309f4653a",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794883976812
+      },
+      {
+        "executionId": "3d42953e-8844-4ae0-8156-6da309f4653a",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794883979620
+      }
+    ],
+    "2.19 UI for difficulty, retry, feedback and repair": [
+      {
+        "executionId": "ee59ad6b-9836-4112-bc99-8488dbceaeae",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794882062231
+      }
+    ],
+    "3.1 Implement candle budget UI — `render/candleIndicator.ts`": [
+      {
+        "executionId": "247d5aa5-fe07-4cc3-9119-10f604dd1b42",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794884585641
+      }
+    ],
+    "3.2 Implement scene darkness overlay — CSS and DOM structure": [
+      {
+        "executionId": "247d5aa5-fe07-4cc3-9119-10f604dd1b42",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794885069232
+      }
+    ],
+    "3.3 Implement zero-candle state — disable Measure, keep UI panel accessible": [
+      {
+        "executionId": "247d5aa5-fe07-4cc3-9119-10f604dd1b42",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794885069740
+      },
+      {
+        "executionId": "96a85c91-00aa-42fc-86fa-95d183a5d78f",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794885886068
+      },
+      {
+        "executionId": "96a85c91-00aa-42fc-86fa-95d183a5d78f",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794885889469
+      }
+    ],
+    "3.4 Implement Learning Mode — unlimited measurements and hint panel": [
+      {
+        "executionId": "247d5aa5-fe07-4cc3-9119-10f604dd1b42",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794885070288
+      }
+    ],
+    "3.7 Pure workshop model and dialog content": [
+      {
+        "executionId": "af98ad8b-b282-4c11-b434-5aa0ecfe965d",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794886727565
+      }
+    ],
+    "3.9 Compact one-viewport layout": [
+      {
+        "executionId": "af98ad8b-b282-4c11-b434-5aa0ecfe965d",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794886923210
+      },
+      {
+        "executionId": "af98ad8b-b282-4c11-b434-5aa0ecfe965d",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794887223993
+      },
+      {
+        "executionId": "af98ad8b-b282-4c11-b434-5aa0ecfe965d",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794887227816
+      },
+      {
+        "executionId": "af98ad8b-b282-4c11-b434-5aa0ecfe965d",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794887714934
+      },
+      {
+        "executionId": "af98ad8b-b282-4c11-b434-5aa0ecfe965d",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794887730183
+      }
+    ],
+    "3.8 Dialog controller and shell": [
+      {
+        "executionId": "af98ad8b-b282-4c11-b434-5aa0ecfe965d",
+        "chatSessionId": "sess_93a39df0-a70d-47ca-baac-903b28105b7a",
+        "timestamp": 1794888090541
+      }
+    ]
+  }
+}

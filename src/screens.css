@@ -1,0 +1,41 @@
+/* src/screens.css: briefing, difficulty, failure, ended and success screens */
+
+.scenario-brief {
+  background: hsl(220, 15%, 10%);
+  border: 1px solid hsl(35, 30%, 30%);
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+.scenario-meta { font-size: 0.8rem; color: hsl(35, 40%, 62%); margin-bottom: 0.4rem; }
+.scenario-symptom { font-size: 1rem; line-height: 1.5; color: hsl(35, 60%, 80%); }
+
+.difficulty-select { display: flex; gap: 1rem; justify-content: center; margin-bottom: 1.5rem; }
+.difficulty-btn { padding: 1rem; min-width: 160px; line-height: 1.4; }
+.difficulty-btn--active { border-color: hsl(40, 70%, 55%); background: hsl(30, 40%, 26%); }
+
+.failure-detail { color: hsl(35, 50%, 72%); margin-bottom: 1rem; line-height: 1.6; }
+.failure-note { color: hsl(35, 40%, 62%); font-size: 0.85rem; margin: 1rem 0; line-height: 1.5; }
+.failure-screen .hint-box, .ended-screen .hint-box { text-align: left; margin-bottom: 1rem; }
+.failure-screen .evidence-log, .ended-screen .evidence-log { text-align: left; margin-bottom: 1rem; }
+.failure-actions { flex-wrap: wrap; margin-top: 1rem; }
+
+.attempts-note { font-size: 0.8rem; color: hsl(40, 60%, 62%); margin-bottom: 0.5rem; }
+
+.ended-screen { max-width: 600px; margin: 3rem auto; text-align: center; }
+.fault-label { color: hsl(40, 70%, 65%); margin-bottom: 1rem; line-height: 1.5; }
+.explain-list { text-align: left; margin: 0 0 1.5rem 1.5rem; line-height: 1.6; color: hsl(35, 50%, 75%); }
+.explain-list li { margin-bottom: 0.5rem; }
+
+.success-screen { max-width: 640px; }
+.success-screen .repair-readings, .success-screen .explanation { text-align: left; margin-bottom: 1.5rem; }
+.repair-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-bottom: 1rem; }
+.repair-table caption { text-align: left; color: hsl(35, 40%, 62%); padding: 0.3rem 0; }
+.repair-table th, .repair-table td {
+  border: 1px solid hsl(35, 20%, 25%);
+  padding: 0.3rem 0.5rem;
+  text-align: left;
+  background: hsl(220, 15%, 8%);
+  color: hsl(35, 60%, 80%);
+}
+.repair-table thead th { color: hsl(35, 40%, 65%); font-weight: normal; }
