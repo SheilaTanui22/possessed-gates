@@ -6,8 +6,7 @@ Truth tables are usually memorised. Here you have to *use* them: each test costs
 
 It is meant for learners meeting AND, OR, NOT, NAND, NOR, XOR and XNOR for the first time, and for anyone who likes small logic puzzles. It has not been tested with learners, so it makes no claim about educational effectiveness.
 
-- **Play it:** LIVE_URL_PLACEHOLDER
-- **Demo video:** VIDEO_URL_PLACEHOLDER
+- **Play it:** https://possessed-gates.vercel.app/
 - Built for the Kiroween 2026 hackathon (Devpost). The repository folder was originally called `haunted-bench`, after the project's first version (see "Original workshop game" below).
 
 ## How to play
