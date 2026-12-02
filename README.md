@@ -115,6 +115,7 @@ How the specs were used:
 - The project was started on 14 November 2026, inside the hackathon submission period (30 October to 4 December 2026). No code from before the submission period was reused.
 - It began as an electrical-workshop fault-finding game (see below) and was redirected to logic gates on 23 November 2026.
 - The game code and tests were written with Kiro. Claude (Anthropic) and ChatGPT (OpenAI) were used outside Kiro for idea critique, design feedback, release review and a browser playtest. Kiro wrote the first version of this README; Claude revised it and added the `LICENSE` file. Neither Claude nor ChatGPT wrote the game code.
+- Inspiration: the board book *Computer Engineering for Babies* by Chase Roberts, in which you press buttons and a light shows how each logic gate behaves. Possessed Gates borrows that press-a-switch, watch-the-light idea. It does not use any of the book's artwork, text or design.
 - Third-party dependencies (development and build only): Vite, Vitest and fast-check (MIT) and TypeScript (Apache-2.0). The game ships no runtime dependencies, fonts or audio files.
 
 ## Original workshop game
